@@ -1,0 +1,11 @@
+/* Minimal animated Aevrino rating gauge. */
+.expert-rating-card{display:flex;min-height:142px;align-items:center;justify-content:center;margin-top:12px;padding:12px;border:1px solid #e5e6e8;border-radius:12px;background:#fff;box-shadow:0 3px 12px #2022260a;color:#111;animation:expert-rating-enter .42s cubic-bezier(.2,.75,.25,1) both}
+.expert-rating-gauge{position:relative;width:170px;height:108px;animation:expert-rating-score-enter .55s cubic-bezier(.2,.75,.25,1) both}
+.expert-rating-gauge-svg{display:block;width:100%;height:100%;overflow:visible}
+.expert-rating-gauge-track,.expert-rating-gauge-fill{fill:none;stroke-linecap:round;stroke-width:4}.expert-rating-gauge-track{stroke:#e5e7e9}.expert-rating-gauge-fill{stroke:#111;stroke-dashoffset:100;animation:expert-rating-gauge-fill .95s cubic-bezier(.2,.75,.25,1) .12s forwards}
+.expert-rating-gauge-copy{position:absolute;right:0;bottom:7px;left:0;display:grid;justify-items:center;gap:4px;text-align:center}.expert-rating-gauge-copy>span{font-size:12px;font-weight:650;line-height:1.2}.expert-rating-gauge-copy>strong{font-size:25px;font-weight:800;line-height:1;letter-spacing:-.045em}.expert-rating-gauge-copy>strong small{margin-left:2px;font-size:12px;font-weight:650;letter-spacing:0}
+@keyframes expert-rating-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes expert-rating-score-enter{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes expert-rating-gauge-fill{to{stroke-dashoffset:var(--rating-offset)}}
+@media(max-width:700px){.expert-rating-card{min-height:130px;margin-top:10px}.expert-rating-gauge{width:160px;height:102px}.expert-rating-gauge-copy>span{font-size:11px}.expert-rating-gauge-copy>strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.expert-rating-card,.expert-rating-gauge{animation:none}.expert-rating-gauge-fill{animation:none;stroke-dashoffset:var(--rating-offset)}}
