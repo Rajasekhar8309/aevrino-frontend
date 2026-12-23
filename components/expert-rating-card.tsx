@@ -11,9 +11,8 @@ export default function ExpertRatingCard({ ratings, fallbackScore }: ExpertRatin
   const overall = validRatings.length
     ? validRatings.reduce((total, rating) => total + rating.score, 0) / validRatings.length
     : (fallbackScore !== undefined && Number.isFinite(fallbackScore) && fallbackScore >= 0 && fallbackScore <= 10 ? fallbackScore : null);
-  const formattedOverall = overall === null ? null : overall.toFixed(1);
-
-  if (formattedOverall === null) return null;
+  if (overall === null) return null;
+  const formattedOverall = overall.toFixed(1);
 
   return (
     <section className="expert-rating-card" aria-label={`Aevrino Expert Rating: ${formattedOverall} out of 10`}>

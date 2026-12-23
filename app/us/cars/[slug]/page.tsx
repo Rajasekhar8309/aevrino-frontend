@@ -8,6 +8,7 @@ import ExpandableReview from "../../../../components/expandable-review";
 export const instant = false;
 
 type VehicleImage = { url: string; alt_text: string | null };
+type ExpertRating = { category: string; score: number | string };
 type VehicleTrim = {
   name: string;
   slug: string;
