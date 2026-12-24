@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GoogleAnalytics from "../components/google-analytics";
 import "./homepage.css";
 import "./auth.css";
 import "./vehicle-overview.css";
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <GoogleAnalytics />
+        {children}
+      </body>
     </html>
   );
 }
