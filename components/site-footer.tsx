@@ -38,7 +38,7 @@ export default function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom"><p>© 2026 Aevrino. All rights reserved.</p><nav aria-label="Legal links"><a href="/#top">Privacy Policy</a><a href="/#top">Terms of Service</a><a href="/#top">Cookie Policy</a><a href="/#top">Accessibility</a><a href="/#top">Sitemap</a></nav></div>
+      <div className="footer-bottom"><p>© 2026 Aevrino. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy-policy">Privacy Policy</a><a href="/#top">Terms of Service</a><a href="/privacy-policy#cookies">Cookie Policy</a><a href="/#top">Accessibility</a><a href="/#top">Sitemap</a></nav></div>
     </footer>
   );
 }

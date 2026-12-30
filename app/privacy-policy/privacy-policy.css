@@ -1,0 +1,91 @@
+.privacy-page {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 72px) 0 80px;
+  line-height: 1.7;
+  color: #383d42;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page header {
+  border-left: 5px solid var(--red);
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.privacy-page h1, .privacy-page h2 {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.privacy-page h1 { font-size: clamp(36px, 5vw, 54px); margin-bottom: 6px; }
+.privacy-page h2 { font-size: clamp(22px, 3vw, 27px); }
+.privacy-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 84px);
+  margin-top: 44px;
+}
+.privacy-layout nav {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 22px;
+  background: #f8f9fa;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.privacy-layout nav h2 { font-size: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.privacy-layout ol { list-style: decimal; padding-left: 24px; }
+.privacy-layout li { padding-left: 4px; margin-top: 12px; }
+.privacy-layout li::marker { color: #ad151b; }
+.privacy-layout ul { list-style: disc; padding-left: 22px; }
+.privacy-layout section {
+  scroll-margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+}
+.privacy-layout section p { margin-top: 14px; }
+.privacy-layout article a, .privacy-layout nav a:hover, .privacy-layout nav a:focus-visible {
+  color: #ad151b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-layout article { font-size: 17px; line-height: 1.75; }
+.privacy-layout strong { color: var(--ink); }
+.privacy-layout section:target h2 { color: #ad151b; }
+.privacy-layout nav a { display: block; }
+.privacy-layout nav li::marker { font-weight: 700; }
+.privacy-layout code {
+  padding: 2px 5px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.privacy-layout #contact {
+  padding: 24px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .privacy-layout article { font-size: 16px; }
+  .privacy-layout { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .privacy-layout nav { position: static; max-height: none; }
+}
+
+@media print {
+  .privacy-layout { display: block; }
+  .privacy-layout nav, .privacy-layout article > a { display: none; }
+}
+
