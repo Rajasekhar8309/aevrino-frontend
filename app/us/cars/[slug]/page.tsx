@@ -4,6 +4,7 @@ import SiteFooter from "../../../../components/site-footer";
 import SiteHeader from "../../../../components/site-header";
 import VehicleGallery from "../../../../components/vehicle-gallery";
 import ExpandableReview from "../../../../components/expandable-review";
+import { vehicleSlugLookup, vehicleUrlSlug } from "../../../../lib/vehicle-url";
 
 export const instant = false;
 
@@ -80,17 +81,25 @@ function canonicalVehicleSlug(slug: string): string {
 
 async function getVehicle(slug: string): Promise<Vehicle | null> {
   const apiUrl = process.env.LARAVEL_API_URL ?? "http://127.0.0.1:8000";
+  const { lookupSlug, year } = vehicleSlugLookup(slug);
+  const yearFirstSlug = year === null ? null : `${year}-${lookupSlug}`;
+  const lookupSlugs = [...new Set([slug, yearFirstSlug, lookupSlug].filter((value): value is string => value !== null))];
 
   try {
-    const response = await fetch(`${apiUrl}/api/v1/us/vehicles/${encodeURIComponent(slug)}`, {
-      headers: { Accept: "application/json" },
-      cache: "no-store",
-    });
+    for (const lookup of lookupSlugs) {
+      const response = await fetch(`${apiUrl}/api/v1/us/vehicles/${encodeURIComponent(lookup)}`, {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
 
-    if (!response.ok) return null;
+      if (!response.ok) continue;
 
-    const payload = (await response.json()) as VehicleApiResponse;
-    return payload.data ?? null;
+      const payload = (await response.json()) as VehicleApiResponse;
+      const vehicle = payload.data ?? null;
+      if (vehicle && (year === null || vehicle.year === year)) return vehicle;
+    }
+
+    return null;
   } catch {
     return null;
   }
@@ -158,7 +167,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${vehicle.name} | Aevrino`,
     description: `Explore the ${vehicle.name}: price, ${vehicle.powertrain ?? "powertrain"}, specifications, and vehicle photos on Aevrino.`,
-    alternates: { canonical: `/us/cars/${vehicle.slug}` },
+    alternates: { canonical: `https://aevrino.com/us/cars/${encodeURIComponent(vehicleUrlSlug(vehicle.slug, vehicle.year))}` },
   };
 }
 
@@ -168,6 +177,8 @@ export default async function VehicleDetailsPage({ params }: PageProps) {
   if (canonicalSlug !== slug) redirect(`/us/cars/${encodeURIComponent(canonicalSlug)}`);
   const vehicle = await getVehicle(slug);
   if (!vehicle) notFound();
+  const canonicalUrlSlug = vehicleUrlSlug(vehicle.slug, vehicle.year);
+  if (canonicalUrlSlug !== slug) redirect(`/us/cars/${encodeURIComponent(canonicalUrlSlug)}`);
 
   const gallery = vehicle.images?.length
     ? vehicle.images.map((image) => ({ src: image.url, alt: image.alt_text ?? `${vehicle.name} vehicle photo` }))

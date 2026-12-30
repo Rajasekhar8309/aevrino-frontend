@@ -1,7 +1,15 @@
 import SiteFooter from "../components/site-footer";
+import HomeSchema from "../components/home-schema";
+
+export const metadata = {
+  title: "Aevrino — Find your next drive",
+  description: "Research US vehicles by make, model and year. Compare starting prices, specifications, photos and expert reviews on Aevrino.",
+  alternates: { canonical: "https://aevrino.com/" },
+};
 
 export const instant = false;
 import SiteHeader from "../components/site-header";
+import { vehicleUrlSlug } from "../lib/vehicle-url";
 
 const vehicleTypeImages: Record<string, string> = {
   cars: "/category-cars.webp",
@@ -163,6 +171,7 @@ export default async function Home() {
   return (
     <>
     <main className="home-page" id="top">
+      <HomeSchema vehicles={featuredVehicles} />
       <SiteHeader />
 
       <section className="hero" aria-labelledby="hero-heading">
@@ -202,7 +211,7 @@ export default async function Home() {
           </div>
           <div className="featured-vehicles-grid">
             {featuredVehicles.map((vehicle) => (
-              <a className="featured-vehicle-card" href={`/us/cars/${encodeURIComponent(vehicle.slug)}`} key={vehicle.id}>
+              <a className="featured-vehicle-card" href={`/us/cars/${encodeURIComponent(vehicleUrlSlug(vehicle.slug, vehicle.year))}`} key={vehicle.id}>
                 <div className="featured-vehicle-image-wrap">
                   <img src={vehicle.image_url ?? vehicleTypeImages[vehicle.category.slug] ?? "/category-cars.webp"} alt={vehicle.image_alt ?? `${vehicle.name} vehicle`} />
                   <span className="featured-vehicle-badge">Featured</span>

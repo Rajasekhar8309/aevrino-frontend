@@ -27,7 +27,7 @@ export default function SiteFooter() {
           <h2>Car Service</h2><a href="/#car-service">Book a Car Service</a><a href="/#car-service">Service Providers</a><a href="/#car-service">Maintenance Tips</a><a href="/#car-service">Service Cost Guide</a><a href="/#car-service">Car Care Guides</a>
         </nav>
         <nav className="footer-links-column" aria-label="About Aevrino">
-          <h2>About Aevrino</h2><a href="/#top">About Us</a><a href="/#sell">For Dealers</a><a href="/#sell">Advertise with Us</a><a href="/#top">Careers</a><a href="/#top">Contact Us</a>
+          <h2>About Aevrino</h2><a href="/about">About Us</a><a href="/#sell">For Dealers</a><a href="/#sell">Advertise with Us</a><a href="/#top">Careers</a><a href="/contact">Contact Us</a>
         </nav>
         <div className="footer-newsletter">
           <h2>Stay Updated</h2><p>Get the latest car reviews, news,<br />deals and buying guides in your inbox.</p>
@@ -38,7 +38,7 @@ export default function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom"><p>© 2026 Aevrino. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy-policy">Privacy Policy</a><a href="/#top">Terms of Service</a><a href="/privacy-policy#cookies">Cookie Policy</a><a href="/#top">Accessibility</a><a href="/#top">Sitemap</a></nav></div>
+      <div className="footer-bottom"><p>© 2026 Aevrino. All rights reserved.</p><nav aria-label="Legal links"><a href="/privacy-policy">Privacy Policy</a><a href="/#top">Terms of Service</a><a href="/privacy-policy#cookies">Cookie Policy</a><a href="/#top">Accessibility</a><a href="/sitemap">Sitemap</a></nav></div>
     </footer>
   );
 }

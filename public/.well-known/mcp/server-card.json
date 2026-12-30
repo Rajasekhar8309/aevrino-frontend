@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "name": "aevrino",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": { "name": "aevrino", "title": "Aevrino Vehicle Search", "version": "1.0.0" },
+  "description": "Search Aevrino's public US vehicle catalog by make, model or year.",
+  "url": "https://aevrino.com/mcp",
+  "transport": { "type": "streamable-http", "endpoint": "https://aevrino.com/mcp" },
+  "capabilities": { "tools": { "listChanged": false } }
+}

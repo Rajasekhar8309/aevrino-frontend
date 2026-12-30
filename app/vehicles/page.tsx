@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteFooter from "../../components/site-footer";
 import SiteHeader from "../../components/site-header";
+import { vehicleUrlSlug } from "../../lib/vehicle-url";
 
 export const instant = false;
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = { title: "Search Vehicles | Aevrino" };
 type VehicleResult = {
   id: number;
   slug: string;
+  year: number;
   name: string;
   category: { name: string };
   powertrain: string | null;
@@ -77,7 +79,7 @@ export default async function VehicleSearchPage({ searchParams }: PageProps) {
           {vehicles.length ? (
             <div className="vehicle-results-grid">
               {vehicles.map((vehicle) => (
-                <a className="featured-vehicle-card" href={`/us/cars/${encodeURIComponent(vehicle.slug)}`} key={vehicle.id}>
+                <a className="featured-vehicle-card" href={`/us/cars/${encodeURIComponent(vehicleUrlSlug(vehicle.slug, vehicle.year))}`} key={vehicle.id}>
                   <div className="featured-vehicle-image-wrap"><img src={vehicle.image_url ?? "/category-cars.webp"} alt={vehicle.image_alt ?? `${vehicle.name} vehicle`} /></div>
                   <div className="featured-vehicle-copy"><span className="featured-vehicle-category">{vehicle.category.name}{vehicle.powertrain ? ` · ${vehicle.powertrain}` : ""}</span><strong>{vehicle.name}</strong><span className="featured-vehicle-price">{formatPrice(vehicle.starting_msrp, vehicle.currency)}</span></div>
                 </a>

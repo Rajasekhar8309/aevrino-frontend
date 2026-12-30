@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { vehicleUrlSlug } from "../lib/vehicle-url";
+import VehicleAgent from "./vehicle-agent";
 
 function HeartIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.4 8.7c0 4.3-8.4 10-8.4 10s-8.4-5.7-8.4-10a4.6 4.6 0 0 1 8.4-2.5 4.6 4.6 0 0 1 8.4 2.5Z" /></svg>;
@@ -10,7 +12,7 @@ function UserIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5" /><path d="M5 20v-1.6a7 7 0 0 1 14 0V20Z" /></svg>;
 }
 type AccountUser = { id: number; name: string; email: string };
-type SearchVehicle = { id: number; slug: string; name: string; category?: { name?: string }; starting_msrp?: number | string | null; currency?: string; image_url?: string | null; image_alt?: string | null };
+type SearchVehicle = { id: number; slug: string; year?: number; name: string; category?: { name?: string }; starting_msrp?: number | string | null; currency?: string; image_url?: string | null; image_alt?: string | null };
 const popularSearches = ["Toyota Camry", "Tesla Model Y", "Honda CR-V", "Ford F-150", "Electric cars", "SUVs"];
 const RECENT_SEARCHES_KEY = "aevrino_recent_vehicle_searches";
 function formatSearchPrice(price?: number | string | null, currency = "USD") {
@@ -110,7 +112,8 @@ export default function SiteHeader() {
   function openVehicle(vehicle: SearchVehicle) {
     saveRecentSearch(searchQuery);
     setSearchOpen(false);
-    window.location.assign(`/us/cars/${encodeURIComponent(vehicle.slug)}`);
+    const yearFromName = vehicle.name.match(/^(19|20)\d{2}\b/)?.[0];
+    window.location.assign(`/us/cars/${encodeURIComponent(vehicleUrlSlug(vehicle.slug, vehicle.year ?? yearFromName))}`);
   }
 
   async function signOut() {
@@ -123,6 +126,7 @@ export default function SiteHeader() {
   return (
     <>
     <header className="site-header">
+      <VehicleAgent />
       <a className="brand" href="/#top" aria-label="Aevrino home"><span className="brand-a">A</span><span>evrino</span></a>
       <nav className="main-nav" aria-label="Main navigation"><a className="active" href="/#top">Home</a></nav>
       <button className="header-search" type="button" aria-label="Open vehicle search" onClick={() => { setSearchQuery(""); setSearchOpen(true); }}>

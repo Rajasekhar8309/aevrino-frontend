@@ -1,0 +1,18 @@
+# Aevrino
+
+> Aevrino is a US vehicle research site. Compare vehicle specifications, starting prices, photos and reviews by make, model and model year.
+
+## Research
+- [Vehicle catalog](https://aevrino.com/vehicles): Search published models.
+- [Vehicle directory](https://aevrino.com/sitemap): Browse by make.
+- [Featured reviews](https://aevrino.com/#featured-reviews)
+- [XML sitemap](https://aevrino.com/sitemap.xml): Canonical public pages.
+
+## Aevrino
+- [About](https://aevrino.com/about)
+- [Contact](https://aevrino.com/contact): support@aevrino.com
+- [Privacy policy](https://aevrino.com/privacy-policy)
+
+## Agent access
+- [Homepage](https://aevrino.com/): Request text/markdown for a compact version.
+- [MCP server card](https://aevrino.com/.well-known/mcp/server-card.json): Read-only vehicle search at https://aevrino.com/mcp.
