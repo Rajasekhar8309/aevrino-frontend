@@ -234,7 +234,7 @@ export default async function Home() {
                 <span className="review-rating"><span aria-hidden="true">★</span> {review.rating}</span>
               </div>
               <div className="review-copy">
-                <h3>{review.name.includes("Tesla Model 3") ? <a href="/vehicles/2025-tesla-model-3">{review.name}</a> : review.name}</h3>
+                <h3>{review.name}</h3>
                 <div className="review-tags" aria-label="Review topics">
                   {review.tags.map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
