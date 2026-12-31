@@ -253,18 +253,23 @@
 .vehicle-review-accordion-item:first-child{border-top:1px solid #d7d7d2}
 .vehicle-review-accordion-item>summary{display:flex;min-height:48px;align-items:center;gap:8px;padding:10px 0;cursor:pointer;list-style:none}
 .vehicle-review-accordion-item>summary::-webkit-details-marker{display:none}
-.vehicle-review-accordion-heading{color:#111;letter-spacing:.01em;text-transform:uppercase;min-width:0;font-size:15px;line-height:1.3;font-weight:900!important}
+.vehicle-review-accordion-heading{margin:0;color:#20354b;min-width:0;font-size:20px;line-height:1.35;font-weight:700}
 .vehicle-review-accordion-chevron{display:inline-flex;width:18px;height:18px;flex:0 0 18px;align-items:center;justify-content:center;margin-left:auto;color:#111;transition:transform .18s ease}
 .vehicle-review-accordion-chevron svg{width:20px;height:20px;display:block;overflow:visible}
 .vehicle-review-accordion-chevron path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
 .vehicle-review-accordion-item[open] .vehicle-review-accordion-chevron{transform:rotate(180deg)}
-.vehicle-review-accordion-content{display:flex;flex-direction:column;gap:10px;padding:4px 0 16px;color:#282c2f}
-.vehicle-review-accordion-content>img{display:block;width:min(100%,520px);max-height:220px;object-fit:cover;border-radius:8px}
-.vehicle-review-accordion-content .vehicle-review-content>p{font-size:15px;line-height:1.5}
+.vehicle-review-accordion-content{margin:0;padding:4px 0 20px 28px;list-style:circle outside;color:#282c2f}
+.vehicle-review-entry{display:list-item;padding-left:5px;overflow-wrap:anywhere}
+.vehicle-review-entry::marker{color:#45647f}
+.vehicle-review-entry+.vehicle-review-entry{margin-top:16px}
+.vehicle-review-entry strong{color:#30a8af;font-weight:700}
+.vehicle-review-entry>.vehicle-review-section-score{margin-top:8px}
+.vehicle-review-accordion-content .vehicle-review-content>p{font-size:16px;line-height:1.55}
 .vehicle-review-accordion-content .vehicle-review-toggle{font-size:14px}
-@media(max-width:600px){.vehicle-review-accordion-item>summary{min-height:44px;padding:9px 0}.vehicle-review-accordion-heading{font-size:15px}.vehicle-review-accordion-content{padding:4px 0 13px}.vehicle-review-accordion-content .vehicle-review-content>p{font-size:14px}}
+@media(max-width:600px){.vehicle-review-accordion-item>summary{min-height:44px;padding:9px 0}.vehicle-review-accordion-heading{font-size:18px}.vehicle-review-accordion-content{padding:4px 0 16px 20px}.vehicle-review-accordion-content .vehicle-review-content>p{font-size:15px}}
 
 .vehicle-review-example-label{margin:0;color:#17191b;font-size:14px;font-weight:700}.vehicle-review-section-score{display:inline-flex;align-self:flex-start;padding:4px 9px;border-radius:999px;background:#e6f6ed;color:#137044;font-size:12px;font-weight:700;line-height:1.2}.vehicle-review-accordion-content .vehicle-review-example-label{padding-left:0}.dynamic-trim-review-section .vehicle-review-example-label{margin-bottom:-5px}
 
-.vehicle-review-entry{display:flex;flex-direction:column;gap:9px;padding:0 0 14px;border-bottom:1px solid #e3e5e8}.vehicle-review-entry:last-child{padding-bottom:0;border-bottom:0}.vehicle-review-entry>h3{margin:0;color:#17191b;font-size:18px;line-height:1.3}.vehicle-review-entry>img{display:block;width:min(100%,720px);max-height:300px;object-fit:cover;border-radius:10px}.vehicle-review-entry .vehicle-review-content>p{font-size:15px;line-height:1.5}.vehicle-review-empty{margin:0;color:#697078;font-size:14px;line-height:1.5}.dynamic-review-chapter-pros-cons{grid-template-columns:1fr 1fr;margin:0}.dynamic-review-chapter-pros-cons .vehicle-pros-cons-card li{font-size:15px;line-height:1.4}
-@media(max-width:600px){.vehicle-review-entry>h3{font-size:16px}.vehicle-review-entry>img{max-height:220px}.dynamic-review-chapter-pros-cons{grid-template-columns:1fr}}
+.vehicle-review-entry>img{display:block;width:min(100%,720px);max-height:300px;object-fit:cover;border-radius:10px;margin-top:10px}
+.vehicle-review-empty{margin:0;color:#697078;font-size:14px;line-height:1.5}.dynamic-review-chapter-pros-cons{grid-template-columns:1fr 1fr;margin:0}.dynamic-review-chapter-pros-cons .vehicle-pros-cons-card li{font-size:15px;line-height:1.4}
+@media(max-width:600px){.vehicle-review-entry>img{max-height:220px}.dynamic-review-chapter-pros-cons{grid-template-columns:1fr}}

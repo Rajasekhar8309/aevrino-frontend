@@ -237,19 +237,18 @@ export default async function VehicleDetailsPage({ params }: PageProps) {
                   {populatedReviewChapters.map(({ chapter, entries }, index) => (
                     <details className="vehicle-review-accordion-item" key={chapter.key} open={index < 2}>
                       <summary>
-                        <span className="vehicle-review-accordion-heading">{chapter.title}</span>
+                        <h3 className="vehicle-review-accordion-heading">{chapter.title}</h3>
                         <span className="vehicle-review-accordion-chevron" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" /></svg></span>
                       </summary>
-                      <div className="vehicle-review-accordion-content">
+                      <ul className="vehicle-review-accordion-content">
                         {entries.map((entry, entryIndex) => (
-                          <article className="vehicle-review-entry" key={`${chapter.key}-${entryIndex}-${entry.subheading}`}>
-                            <h3>{entry.subheading}</h3>
+                          <li className="vehicle-review-entry" key={`${chapter.key}-${entryIndex}-${entry.subheading}`}>
+                            <ExpandableReview subheading={entry.subheading} content={entry.content} />
                             {entry.image_url ? <img src={entry.image_url} alt={entry.subheading} loading="lazy" /> : null}
-                            <ExpandableReview content={entry.content} />
                             {entry.score !== null && entry.score !== undefined ? <span className="vehicle-review-section-score">Rating: {Number(entry.score).toFixed(1)}/10</span> : null}
-                          </article>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </details>
                   ))}
                 </div>
