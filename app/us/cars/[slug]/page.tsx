@@ -22,7 +22,15 @@ type VehicleTrim = {
   specifications: Record<string, string | number> | null;
 };
 type ExpertReviewSection = { heading: string; content: string; image_url: string | null; score?: number | string | null; sort_order: number };
-type ExpertReviewEntry = { subheading: string; content: string; image_url: string | null; score: number | string | null };
+type FuelEconomyRow = { powertrain: string; combined_mpg: number };
+type ExpertReviewEntry = {
+  subheading: string;
+  content: string;
+  image_url: string | null;
+  score: number | string | null;
+  mpg_rows?: FuelEconomyRow[];
+  trim_rows?: Pick<VehicleTrim, "name" | "msrp">[];
+};
 type ExpertReview = {
   title: string;
   summary: string;
@@ -41,9 +49,9 @@ const expertReviewChapters = [
   { key: "engine_performance", title: "Engine and Performance" },
   { key: "driving_experience", title: "Driving Experience" },
   { key: "ride_comfort", title: "Ride and Comfort" },
-  { key: "fuel_economy", title: "Fuel Economy / Efficiency" },
+  { key: "fuel_economy", title: "Fuel Economy & Running Costs" },
   { key: "safety_features", title: "Safety Features" },
-  { key: "pricing_value", title: "Pricing and Value" },
+  { key: "pricing_value", title: "Pricing & Trims" },
   { key: "technology_infotainment", title: "Technology and Infotainment" },
   { key: "final_verdict", title: "Final Verdict" },
 ] as const;
@@ -188,7 +196,14 @@ export default async function VehicleDetailsPage({ params }: PageProps) {
   const specifications = getSpecifications(vehicle);
   const review = vehicle.expert_review;
   const populatedReviewChapters = expertReviewChapters.flatMap((chapter) => {
-    const entries = (review?.chapters?.[chapter.key] ?? []).filter((entry) => entry.content?.trim());
+    const entries = (review?.chapters?.[chapter.key] ?? []).filter((entry) =>
+      entry.content?.trim() || (chapter.key === "fuel_economy" && entry.mpg_rows?.length) ||
+      (chapter.key === "pricing_value" && entry.trim_rows?.length)
+    );
+    if (chapter.key === "pricing_value" && review && vehicle.trims?.length && !entries.some(entry => entry.trim_rows?.length)) {
+      const first = entries[0] ?? { subheading: "", content: "", image_url: null, score: null };
+      entries[0] = { ...first, trim_rows: vehicle.trims };
+    }
     return entries.length ? [{ chapter, entries }] : [];
   });
   const reviewedTrims = vehicle.trims?.filter((trim) => trim.expert_review) ?? [];
@@ -243,7 +258,41 @@ export default async function VehicleDetailsPage({ params }: PageProps) {
                       <ul className="vehicle-review-accordion-content">
                         {entries.map((entry, entryIndex) => (
                           <li className="vehicle-review-entry" key={`${chapter.key}-${entryIndex}-${entry.subheading}`}>
-                            <ExpandableReview subheading={entry.subheading} content={entry.content} />
+                            {entry.content?.trim() ? (
+                              <ExpandableReview subheading={entry.subheading} content={entry.content} />
+                            ) : entry.subheading ? <strong>{entry.subheading}</strong> : null}
+                            {chapter.key === "pricing_value" && entry.trim_rows?.length ? (
+                              <table className="vehicle-review-table">
+                                <caption className="sr-only">{vehicle.name} — Starting MSRP by trim</caption>
+                                <thead>
+                                  <tr><th scope="col">Trim</th><th scope="col">Starting MSRP</th></tr>
+                                </thead>
+                                <tbody>
+                                  {entry.trim_rows.map((trim, rowIndex) => (
+                                    <tr key={rowIndex}>
+                                      <th scope="row">{trim.name}</th>
+                                      <td>{formatTrimPrice(trim.msrp, vehicle.currency)}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            ) : null}
+                            {chapter.key === "fuel_economy" && entry.mpg_rows?.length ? (
+                              <table className="vehicle-review-table">
+                                <caption className="sr-only">{vehicle.name} — {entry.subheading}</caption>
+                                <thead>
+                                  <tr><th scope="col">Powertrain</th><th scope="col">Combined MPG</th></tr>
+                                </thead>
+                                <tbody>
+                                  {entry.mpg_rows.map((row, rowIndex) => (
+                                    <tr key={rowIndex}>
+                                      <th scope="row">{row.powertrain}</th>
+                                      <td>{row.combined_mpg} MPG</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            ) : null}
                             {entry.image_url ? <img src={entry.image_url} alt={entry.subheading} loading="lazy" /> : null}
                             {entry.score !== null && entry.score !== undefined ? <span className="vehicle-review-section-score">Rating: {Number(entry.score).toFixed(1)}/10</span> : null}
                           </li>

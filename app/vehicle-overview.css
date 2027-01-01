@@ -263,6 +263,15 @@
 .vehicle-review-entry::marker{color:#45647f}
 .vehicle-review-entry+.vehicle-review-entry{margin-top:16px}
 .vehicle-review-entry strong{color:#30a8af;font-weight:700}
+.vehicle-review-accordion-content:has(.vehicle-review-table){padding-left:0;list-style:none}
+.vehicle-review-accordion-content:has(.vehicle-review-table)>.vehicle-review-entry{padding-left:0}
+.vehicle-review-table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:15px;line-height:1.5;color:#202932}
+.vehicle-review-table th,.vehicle-review-table td{padding:12px 0;text-align:left;vertical-align:top}
+.vehicle-review-table thead th{font-weight:700;border-bottom:1px solid #c9d1da}
+.vehicle-review-table tbody th{font-weight:400}
+.vehicle-review-table tbody tr+tr{border-top:1px solid #e3e7eb}
+.vehicle-review-table tr>:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.vehicle-review-table{font-size:14px}.vehicle-review-table th,.vehicle-review-table td{padding-block:10px}}
 .vehicle-review-entry>.vehicle-review-section-score{margin-top:8px}
 .vehicle-review-accordion-content .vehicle-review-content>p{font-size:16px;line-height:1.55}
 .vehicle-review-accordion-content .vehicle-review-toggle{font-size:14px}
